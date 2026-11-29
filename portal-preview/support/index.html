@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'self'; form-action 'self'; connect-src 'none';">
+  <title>Support · B-Tuff client portal (draft mockup)</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../portal.css">
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="draft-banner">DRAFT MOCKUP · Sample data · Example client</div>
+  <header class="topbar">
+    <a class="brand" href="../">
+      <img class="brand-mark" src="../btuff-monogram.svg" width="32" height="32" alt="">
+      <img class="brand-word" src="../btuff-logo-white.png" alt="B-Tuff">
+    </a>
+    <div class="topbar-meta">
+      <span class="client-chip">Example client <span class="proposal">Sample data</span></span>
+      <a class="btn btn-ghost" href="../login/">Sign out</a>
+    </div>
+  </header>
+  <div class="app">
+  <nav class="rail" aria-label="Portal">
+      <a href="../">Overview</a>
+      <a href="../files/">Files</a>
+      <a href="../transactions/">Transactions</a>
+      <a class="is-current" aria-current="page" href="../support/">Support</a>
+      <a href="../account/">Account</a>
+  </nav>
+    <main id="main">
+      <h1 class="page-head">Support</h1>
+      <p class="lede">Cases you open, and Brian’s replies. Business Ops may log or draft behind the scenes; only Brian’s approved replies appear here. <span class="proposal">Proposed, pending Brian’s OK</span></p>
+
+      <section class="card">
+        <h2>Your cases</h2>
+        <ul class="case-list">
+          <li><a href="case/?id=BT-0004"><span class="case-id">BT-0004</span><span class="case-title">Invoice question</span><span class="status status-waiting"><i aria-hidden="true"></i> Waiting on you</span><span class="case-updated">Nov 28, 2026</span></a></li>
+          <li><a href="case/?id=BT-0003"><span class="case-id">BT-0003</span><span class="case-title">Access for a teammate</span><span class="status status-progress"><i aria-hidden="true"></i> In progress</span><span class="case-updated">Nov 26, 2026</span></a></li>
+          <li><a href="case/?id=BT-0002"><span class="case-id">BT-0002</span><span class="case-title">Image export sizes</span><span class="status status-new"><i aria-hidden="true"></i> New</span><span class="case-updated">Nov 24, 2026</span></a></li>
+          <li><a href="case/?id=BT-0001"><span class="case-id">BT-0001</span><span class="case-title">Website copy review</span><span class="status status-resolved"><i aria-hidden="true"></i> Resolved</span><span class="case-updated">Nov 12, 2026</span></a></li>
+        </ul>
+      </section>
+
+      <section class="card" id="new-case" style="margin-top:16px">
+        <h2>New support case</h2>
+        <form id="case-form" action="#new-case" method="post">
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" required>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="">Select a category</option>
+              <option>Question</option>
+              <option>Bug or issue</option>
+              <option>Change request</option>
+              <option>Billing</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              <option>Normal</option>
+              <option>Urgent</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="6" required></textarea>
+          </div>
+          <div class="field">
+            <label for="attach">Attach a file (optional)</label>
+            <input id="attach" name="attach" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.zip,.txt,.csv">
+          </div>
+          <button class="btn btn-primary" type="submit">Submit case</button>
+        </form>
+        <div class="confirm" id="case-confirm" hidden>
+          <h2>We got it. Case BT-0007 opened.</h2>
+          <p>We reply within 1 business day.</p>
+          <p>This confirmation is a mock. No case was filed. Questions about access can go to <a href="mailto:admin@b-tuff.co">admin@b-tuff.co</a> <span class="proposal">Proposed, pending Brian’s OK</span></p>
+          <p class="btn-row"><a class="btn btn-secondary" href="case/?id=BT-0004">View a sample case</a></p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <a href="https://b-tuff.co">a B-Tuff Company · B-Tuff.co</a>
+    · Draft mockup, not a live service
+    · <a href="../notes/">Implementation note for Brian</a>
+  </footer>
+  <script src="../portal.js"></script>
+</body>
+</html>

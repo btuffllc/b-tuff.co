@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'self'; form-action 'self'; connect-src 'none';">
+  <title>Implementation note · B-Tuff client portal (draft mockup)</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../portal.css">
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="draft-banner">DRAFT MOCKUP · Sample data · Example client</div>
+  <header class="topbar">
+    <a class="brand" href="../">
+      <img class="brand-mark" src="../btuff-monogram.svg" width="32" height="32" alt="">
+      <img class="brand-word" src="../btuff-logo-white.png" alt="B-Tuff">
+    </a>
+    <div class="topbar-meta">
+      <span class="client-chip">Example client <span class="proposal">Sample data</span></span>
+      <a class="btn btn-ghost" href="../login/">Sign out</a>
+    </div>
+  </header>
+  <div class="app">
+  <nav class="rail" aria-label="Portal">
+      <a href="../">Overview</a>
+      <a href="../files/">Files</a>
+      <a href="../transactions/">Transactions</a>
+      <a href="../support/">Support</a>
+      <a href="../account/">Account</a>
+  </nav>
+    <main id="main">
+      <h1 class="page-head">Implementation note for Brian</h1>
+      <p class="lede">This page is part of the draft mockup only. It would not ship on the live site.</p>
+
+      <section class="card">
+        <h2>Why this cannot stay a static site</h2>
+        <p>A real client portal cannot be pure static GitHub Pages. Pages here are public files. A production portal needs a hosted backend for invite-only authentication and private storage for uploads. Two reasonable starting points are Supabase Auth plus private Storage with row-level security, or Cloudflare Access in front of an app that owns the files.</p>
+        <p>Support cases would live in a Notion “Support Cases” database that Business Ops owns. The portal would show case number, title, status, last update, and Brian’s replies only, never internal notes. <span class="proposal">Proposed, pending Brian’s OK</span></p>
+      </section>
+
+      <section class="card" style="margin-top:16px">
+        <h2>Credentials</h2>
+        <p>No passwords belong in the repository, in Notion, or in this mock. Brian would hand credentials to each client. There is no self-serve sign-up and no self-serve password reset in this design.</p>
+      </section>
+
+      <section class="card" style="margin-top:16px">
+        <h2>Why the Client login button isn’t linked yet</h2>
+        <p>The Client login button on b-tuff.co stays unlinked until Brian approves a real build (or, if he wants, a clearly marked preview path). This mock lives under /portal-preview/, is tagged noindex, and is not linked from any public page.</p>
+      </section>
+
+      <section class="card" style="margin-top:16px">
+        <h2>Reviews and cost before a real build</h2>
+        <p>A real build needs Chief Wallace’s review of the sign-in approach, and Brian’s approval of any cost under his $500 per month cap.</p>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <a href="https://b-tuff.co">a B-Tuff Company · B-Tuff.co</a>
+    · Draft mockup, not a live service
+    · <a href="../notes/">Implementation note for Brian</a>
+  </footer>
+  <script src="../portal.js"></script>
+</body>
+</html>

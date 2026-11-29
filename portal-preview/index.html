@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'self'; form-action 'self'; connect-src 'none';">
+  <title>Overview · B-Tuff client portal (draft mockup)</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="portal.css">
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="draft-banner">DRAFT MOCKUP · Sample data · Example client</div>
+  <header class="topbar">
+    <a class="brand" href="">
+      <img class="brand-mark" src="btuff-monogram.svg" width="32" height="32" alt="">
+      <img class="brand-word" src="btuff-logo-white.png" alt="B-Tuff">
+    </a>
+    <div class="topbar-meta">
+      <span class="client-chip">Example client <span class="proposal">Sample data</span></span>
+      <a class="btn btn-ghost" href="login/">Sign out</a>
+    </div>
+  </header>
+  <div class="app">
+  <nav class="rail" aria-label="Portal">
+      <a class="is-current" aria-current="page" href="">Overview</a>
+      <a class="" href="files/">Files</a>
+      <a class="" href="transactions/">Transactions</a>
+      <a class="" href="support/">Support</a>
+      <a class="" href="account/">Account</a>
+  </nav>
+    <main id="main">
+      <h1 class="page-head">Welcome back, Example client</h1>
+      <p class="lede">A preview of how a client portal could work. Everything here is sample data. Nothing is live, and this path is not linked from b-tuff.co.</p>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="snap-h">
+          <h2 id="snap-h">Account snapshot</h2>
+          <dl class="meta-list">
+            <dt>Engagement</dt>
+            <dd>Website and systems work</dd>
+            <dt>Start date</dt>
+            <dd>March 3, 2026</dd>
+            <dt>Point of contact</dt>
+            <dd>Brian</dd>
+            <dt>Next milestone</dt>
+            <dd>Homepage review, week of December 8, 2026</dd>
+          </dl>
+          <p class="btn-row"><a class="btn btn-primary" href="account/">View account</a></p>
+        </section>
+
+        <section class="card" aria-labelledby="work-h">
+          <h2 id="work-h">Open work</h2>
+          <ul class="work-list">
+            <li>
+              <div class="work-top"><span class="work-name">Website refresh</span><span class="status status-progress"><i aria-hidden="true"></i> In progress</span></div>
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65" aria-label="Website refresh, 65 percent"><span style="width:65%"></span></div>
+              <div class="work-foot"><span>65 percent complete</span></div>
+            </li>
+            <li>
+              <div class="work-top"><span class="work-name">Internal tools setup</span><span class="status status-waiting"><i aria-hidden="true"></i> Waiting on you</span></div>
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-label="Internal tools setup, 40 percent"><span style="width:40%"></span></div>
+              <div class="work-foot"><span>40 percent complete</span></div>
+            </li>
+          </ul>
+          <p class="btn-row"><a class="btn btn-secondary" href="files/">Open related files</a></p>
+        </section>
+
+        <section class="card" aria-labelledby="files-h">
+          <h2 id="files-h">Files</h2>
+          <div class="dropzone" data-dropzone>
+            <p class="dropzone-title">Drag files here or choose files</p>
+            <p class="limits">Accepted: PDF, DOC, DOCX, XLS, XLSX, PNG, JPG, ZIP, TXT, CSV. 25 MB per file. Mock only: files stay in this browser session and are not stored.</p>
+            <p class="btn-row" style="margin-top:12px">
+              <input id="file-input" type="file" multiple hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.zip,.txt,.csv">
+              <button type="button" class="btn btn-primary" id="choose-files">Choose files</button>
+            </p>
+          </div>
+          <h3 style="margin-top:18px">Last 5 uploads</h3>
+          <ul class="file-list" id="upload-list">
+            <li><span class="file-name">brand-photos.zip</span><span class="file-size">8.4 MB</span><span class="status status-received"><i aria-hidden="true"></i> Received</span></li>
+            <li><span class="file-name">logo-export.png</span><span class="file-size">1.2 MB</span><span class="status status-received"><i aria-hidden="true"></i> Received</span></li>
+            <li><span class="file-name">invoice-question.pdf</span><span class="file-size">64 KB</span><span class="status status-received"><i aria-hidden="true"></i> Received</span></li>
+            <li><span class="file-name">homepage-notes.docx</span><span class="file-size">88 KB</span><span class="status status-received"><i aria-hidden="true"></i> Received</span></li>
+            <li><span class="file-name">site-brief.pdf</span><span class="file-size">240 KB</span><span class="status status-received"><i aria-hidden="true"></i> Received</span></li>
+          </ul>
+          <p class="btn-row"><a class="btn btn-secondary" href="files/">Open file drop</a></p>
+        </section>
+
+        <section class="card" aria-labelledby="txn-h" data-dash-txn>
+          <h2 id="txn-h">Transactions <span class="proposal">Proposed, pending Brian’s OK</span></h2>
+          <div id="dash-txn-empty">
+            <p>Invoices appear here after your first project.</p>
+            <p class="btn-row"><a class="btn btn-secondary" href="transactions/">View transactions</a> <a class="btn btn-ghost" id="dash-show-sample" href="transactions/?preview=1">Preview with sample data</a></p>
+          </div>
+          <div id="dash-txn-preview" hidden>
+            <p class="lede" style="margin-bottom:12px">Preview with sample data.</p>
+            <ul class="work-list">
+              <li>
+                <div class="work-top"><span class="work-name">Homepage revisions, November</span><span class="status status-paid"><i aria-hidden="true"></i> Paid</span></div>
+                <div class="work-foot"><span>Nov 21, 2026</span><span>$2,400</span></div>
+              </li>
+              <li>
+                <div class="work-top"><span class="work-name">Discovery and design start</span><span class="status status-paid"><i aria-hidden="true"></i> Paid</span></div>
+                <div class="work-foot"><span>Oct 18, 2026</span><span>$1,800</span></div>
+              </li>
+              <li>
+                <div class="work-top"><span class="work-name">Retainer, September</span><span class="status status-due"><i aria-hidden="true"></i> Due</span></div>
+                <div class="work-foot"><span>Sep 12, 2026</span><span>$1,200</span></div>
+              </li>
+            </ul>
+            <p class="btn-row"><a class="btn btn-primary" href="transactions/?preview=1">View all transactions</a> <a class="btn btn-ghost" id="dash-hide-sample" href="#txn-h">Hide sample data</a></p>
+          </div>
+        </section>
+
+        <section class="card span-2" aria-labelledby="sup-h">
+          <h2 id="sup-h">Support <span class="proposal">Proposed, pending Brian’s OK</span></h2>
+          <dl class="meta-list">
+            <dt>Active cases</dt>
+            <dd>3 (New, In progress, or Waiting on you)</dd>
+            <dt>Newest case</dt>
+            <dd>BT-0004 Invoice question · <span class="status status-waiting"><i aria-hidden="true"></i> Waiting on you</span></dd>
+          </dl>
+          <p class="lede" style="margin:12px 0 0">Brian is the only person who replies in the portal. You see case number, title, status, last update, and Brian’s replies. Internal notes stay off this screen.</p>
+          <p class="btn-row">
+            <a class="btn btn-secondary" href="support/">View my cases</a>
+            <a class="btn btn-primary" href="support/#new-case">New case</a>
+          </p>
+        </section>
+      </div>
+
+      <div class="note-panel">
+        <details>
+          <summary>Implementation note for Brian</summary>
+          <div class="body">
+            <p>A real portal cannot be pure static GitHub Pages. It needs a hosted backend for invite-only sign-in and private storage for uploads (for example Supabase Auth plus private Storage with row-level security, or Cloudflare Access). Cases would live in a Notion Support Cases database that Business Ops owns.</p>
+            <p>No passwords belong in the repo. Credentials would be handed to clients by Brian only. The Client login button on the public site stays unlinked until you approve a real build.</p>
+            <p>A real build needs Chief Wallace’s review of the sign-in approach, and your approval of any cost under the $500 per month cap.</p>
+            <p><a href="notes/">Read the full implementation note.</a></p>
+          </div>
+        </details>
+      </div>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <a href="https://b-tuff.co">a B-Tuff Company · B-Tuff.co</a>
+    · Draft mockup, not a live service
+    · <a href="notes/">Implementation note for Brian</a>
+  </footer>
+  <script src="portal.js"></script>
+</body>
+</html>
