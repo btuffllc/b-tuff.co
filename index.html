@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WBbrd3PLz6yuGbO6t/OnpvwKXNP3p+R218hwZ2ByPPA=' 'sha256-z6VHzEgU2Vj7ZBzwS0JAZ/VCIog9vQlM2hVxeqvg0O8=' 'sha256-ktVD/fTM+t03XRg5BvLhMmnzeg5SxAxy/xEllbMQd2Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WBbrd3PLz6yuGbO6t/OnpvwKXNP3p+R218hwZ2ByPPA=' 'sha256-z6VHzEgU2Vj7ZBzwS0JAZ/VCIog9vQlM2hVxeqvg0O8=' 'sha256-HIGuUCtXZxhpHmBXIWyuLIdWn5Q/iKHyx3HggodlGx8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -96,7 +96,7 @@
   .rotator { position: relative; max-width: 100%; }
   .rotator:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .rotator-stage { display: grid; width: min(100%, max-content); }
-  .rotator-line { grid-area: 1 / 1; margin: 0; max-width: 100%; font-size: clamp(1.0625rem, 1.8vw, 1.25rem); line-height: 1.35; color: #fff; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s ease; }
+  .rotator-line { grid-area: 1 / 1; margin: 0; max-width: 100%; font-size: clamp(1.0625rem, 1.8vw, 1.25rem); line-height: 1.35; color: #fff; opacity: 0; visibility: hidden; transition: opacity 1.4s ease-in-out, visibility 1.4s ease-in-out; }
   .rotator-line.is-current { opacity: 1; visibility: visible; }
   .rotator.is-static .rotator-stage { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
   .rotator.is-static .rotator-line { grid-area: auto; opacity: 1; visibility: visible; transition: none; }
@@ -163,6 +163,12 @@
         <li>Lower customer service costs.</li>
         <li>Faster employee productivity.</li>
         <li>Automated business processes.</li>
+        <li>Fewer manual errors.</li>
+        <li>Faster customer response times.</li>
+        <li>Smarter use of your data.</li>
+        <li>Hours back in every week.</li>
+        <li>Consistent follow-up with every lead.</li>
+        <li>Simpler day-to-day reporting.</li>
       </ul>
       <div class="rotator-stage" aria-hidden="true">
         <p class="rotator-line is-current">Reduced operating expenses.</p>
@@ -170,6 +176,12 @@
         <p class="rotator-line">Lower customer service costs.</p>
         <p class="rotator-line">Faster employee productivity.</p>
         <p class="rotator-line">Automated business processes.</p>
+        <p class="rotator-line">Fewer manual errors.</p>
+        <p class="rotator-line">Faster customer response times.</p>
+        <p class="rotator-line">Smarter use of your data.</p>
+        <p class="rotator-line">Hours back in every week.</p>
+        <p class="rotator-line">Consistent follow-up with every lead.</p>
+        <p class="rotator-line">Simpler day-to-day reporting.</p>
       </div>
     </div>
   </div>
@@ -259,7 +271,7 @@
     var timer = null;
     var hovering = false;
     var focusing = false;
-    var HOLD = 4000;
+    var HOLD = 7000;
 
     function show(next) {
       lines[index].classList.remove("is-current");
