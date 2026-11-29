@@ -168,6 +168,22 @@
     border-color: #fff;
   }
   .actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .actions .login-btn {
+    flex: 0 0 auto;
+    font: inherit;
+    cursor: pointer;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 2px;
+    padding: 8px 14px;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .actions .login-btn:hover,
+  .actions .login-btn:focus-visible { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+  .actions .login-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .legal { margin: 0; font-size: 0.72rem; letter-spacing: 0.08em; text-align: center; }
   .legal a { color: #a8a8ad; text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 1px; }
   .legal a:hover { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.6); }
@@ -231,6 +247,7 @@
   <p class="actions">
     <a class="book-btn" href="/book/">Book a call</a>
     <a class="pricing-btn" href="mailto:info@b-tuff.co?subject=Contact%20request">Contact us</a>
+    <button type="button" class="login-btn">Client login</button>
   </p>
   <nav id="socials" class="social" aria-label="B-Tuff on social media">
     <noscript>
