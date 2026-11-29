@@ -82,6 +82,7 @@
   footer { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 8px clamp(20px, 4vw, 48px) clamp(14px, 3vh, 28px); }
   .offices { margin: 0; font-size: 0.72rem; letter-spacing: 0.05em; color: #8f8f94; text-align: center; }
   .social { width: 100%; }
+  .social[hidden] { display: none; }
   .social-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 4px; }
   .social-list a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #fff; opacity: 0.82; border-radius: 50%; text-decoration: none; transition: opacity .2s ease, background-color .2s ease; }
   .social-list a:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
@@ -139,7 +140,7 @@
     <a class="pricing-btn" href="mailto:info@b-tuff.co?subject=Contact%20request">Contact us</a>
     <button type="button" class="login-btn">Client login</button>
   </p>
-  <nav id="socials" class="social" aria-label="B-Tuff on social media">
+  <nav id="socials" class="social" hidden aria-label="B-Tuff on social media">
     <noscript>
       <ul class="social-list">
         <li><a class="noscript-label" href="https://www.instagram.com/btuffllc/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
