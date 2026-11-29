@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WBbrd3PLz6yuGbO6t/OnpvwKXNP3p+R218hwZ2ByPPA=' 'sha256-z6VHzEgU2Vj7ZBzwS0JAZ/VCIog9vQlM2hVxeqvg0O8=' 'sha256-HIGuUCtXZxhpHmBXIWyuLIdWn5Q/iKHyx3HggodlGx8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WBbrd3PLz6yuGbO6t/OnpvwKXNP3p+R218hwZ2ByPPA=' 'sha256-z6VHzEgU2Vj7ZBzwS0JAZ/VCIog9vQlM2hVxeqvg0O8=' 'sha256-arh/+gPg4iLnDnj7Izn7/bhgg7CJDy1wH9yh5v6grDk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -113,7 +113,8 @@
   .social-list svg { width: 22px; height: 22px; fill: currentColor; display: block; pointer-events: none; }
   .social-list .noscript-label { font-size: 0.8rem; letter-spacing: 0.04em; }
   @media (prefers-reduced-motion: reduce) {
-    .mark a, .social-list a, .rotator-line { transition: none; }
+    .mark a, .social-list a { transition: none; }
+    .rotator-line { transition: opacity .6s ease, visibility .6s ease; }
   }
 .pm-loc{white-space:nowrap}.pm-mark{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .15em}
   .actions { align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 10px; max-width: 100%; }
@@ -289,25 +290,22 @@
     }
 
     function start() {
-      if (timer || hovering || focusing || reduce.matches) return;
+      if (timer || hovering || focusing) return;
       timer = window.setInterval(function () {
         show((index + 1) % lines.length);
       }, HOLD);
     }
 
-    function applyMotion(reduced) {
+    function applyMotion() {
       stop();
-      if (reduced) {
-        rotator.classList.add("is-static");
-        rotator.removeAttribute("tabindex");
-        return;
-      }
       rotator.classList.remove("is-static");
       rotator.tabIndex = 0;
       start();
     }
 
+    var canHover = window.matchMedia("(hover: hover)").matches;
     block.addEventListener("mouseenter", function () {
+      if (!canHover) return;
       hovering = true;
       stop();
     });
@@ -326,11 +324,11 @@
 
     if (typeof reduce.addEventListener === "function") {
       reduce.addEventListener("change", function () {
-        applyMotion(reduce.matches);
+        applyMotion();
       });
     }
 
-    applyMotion(reduce.matches);
+    applyMotion();
   })();
 </script>
 </body>
