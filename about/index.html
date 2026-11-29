@@ -43,6 +43,7 @@
   body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     background: #0A0D12 url("/btuff-hero-dark-1920x1080.jpg") center / cover no-repeat;
@@ -70,7 +71,7 @@
   .actions .login-btn { flex: 0 0 auto; font: inherit; cursor: pointer; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
   .actions .login-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  main { flex: 1 0 auto; width: min(880px, 100%); padding: 12px clamp(20px, 4vw, 48px) 48px; }
+  main { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; width: min(880px, 100%); padding: 24px clamp(20px, 4vw, 48px); }
   h1 { margin: 0 0 16px; font-size: clamp(1.7rem, 4vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
   h2 { margin: 28px 0 10px; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.02em; }
   .prose p, .prose ul { margin: 0 0 16px; max-width: 65ch; color: #e8e8ea; text-wrap: pretty; }
