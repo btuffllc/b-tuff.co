@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>About us | B-Tuff</title>
+<meta name="description" content="B-Tuff is a personalized solutions firm for AI consulting and training, web design, and app development. Offices in Saranac Lake, NY, and Shelburne, VT.">
+<link rel="canonical" href="https://b-tuff.co/about/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="B-Tuff LLC">
+<meta name="theme-color" content="#0a0d12">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="B-Tuff">
+<meta property="og:title" content="About us | B-Tuff">
+<meta property="og:description" content="B-Tuff is a personalized solutions firm for AI consulting and training, web design, and app development. Offices in Saranac Lake, NY, and Shelburne, VT.">
+<meta property="og:url" content="https://b-tuff.co/about/">
+<meta property="og:image" content="https://b-tuff.co/btuff-og-1200x630.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="B-Tuff wordmark on a dark background, with the line Built around how you actually work.">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About us | B-Tuff">
+<meta name="twitter:description" content="B-Tuff is a personalized solutions firm for AI consulting and training, web design, and app development. Offices in Saranac Lake, NY, and Shelburne, VT.">
+<meta name="twitter:image" content="https://b-tuff.co/btuff-og-1200x630.png">
+<meta name="twitter:image:alt" content="B-Tuff wordmark on a dark background, with the line Built around how you actually work.">
+
+<meta name="apple-mobile-web-app-title" content="B-Tuff">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/menu.css">
+
+<style>
+  * { box-sizing: border-box; }
+  html { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #0A0D12 url("/btuff-hero-dark-1920x1080.jpg") center / cover no-repeat;
+    color: #fff;
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; }
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: clamp(20px, 4vh, 40px) clamp(20px, 4vw, 48px) 8px;
+  }
+  .mark { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; max-width: calc(100% - 60px); }
+  .logo-link { display: inline-block; line-height: 0; border-radius: 2px; }
+  .logo-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .logo { display: block; width: clamp(200px, 26vw, 360px); height: auto; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 28px 0 0; max-width: 100%; }
+  .actions a { text-decoration: none; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
+  .book-btn { background: #fff; color: #0A0D12; border: 1px solid #fff; }
+  .book-btn:hover, .book-btn:focus-visible { background: transparent; color: #fff; }
+  .pricing-btn { color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); }
+  .pricing-btn:hover, .pricing-btn:focus-visible { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+  .actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  main { flex: 1 0 auto; width: min(880px, 100%); padding: 12px clamp(20px, 4vw, 48px) 48px; }
+  h1 { margin: 0 0 16px; font-size: clamp(1.7rem, 4vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+  h2 { margin: 28px 0 10px; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.02em; }
+  .prose p, .prose ul { margin: 0 0 16px; max-width: 65ch; color: #e8e8ea; text-wrap: pretty; }
+  .prose a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.6); padding-bottom: 1px; }
+  .prose a:hover { border-bottom-color: #fff; }
+  .prose a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .prose ul { padding: 0 0 0 1.15em; }
+  .prose li { margin: 0 0 8px; }
+  footer { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 8px clamp(20px, 4vw, 48px) clamp(14px, 3vh, 28px); }
+  .offices { margin: 0; font-size: 0.72rem; letter-spacing: 0.05em; color: #8f8f94; text-align: center; }
+  .social { width: 100%; }
+  .social-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 4px; }
+  .social-list a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #fff; opacity: 0.82; border-radius: 50%; text-decoration: none; transition: opacity .2s ease, background-color .2s ease; }
+  .social-list a:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
+  .social-list a:focus-visible { opacity: 1; outline: 2px solid #fff; outline-offset: 3px; }
+  .social-list svg { width: 22px; height: 22px; fill: currentColor; display: block; pointer-events: none; }
+  .social-list .noscript-label { font-size: 0.8rem; letter-spacing: 0.04em; }
+  .legal { margin: 0; font-size: 0.72rem; letter-spacing: 0.08em; text-align: center; }
+  .legal a { color: #a8a8ad; text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 1px; }
+  .legal a:hover, .legal a[aria-current="page"] { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.6); }
+  .legal a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .pm-loc{white-space:nowrap}.pm-mark{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .15em}
+  @media (min-width: 800px) {
+    body { background-attachment: fixed; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .social-list a { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">
+    <a class="logo-link" href="/"><img class="logo" src="/btuff-logo-white.png" width="1185" height="138" alt="B-Tuff"></a>
+  </div>
+  <nav class="site-nav" id="site-nav" aria-label="Site">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="menu-bars" aria-hidden="true"></span>
+    </button>
+    <ul class="menu" id="site-menu">
+      <li><a href="/about/" aria-current="page">About us</a></li>
+      <li><a href="/solutions/">Solutions</a></li>
+      <li><a href="/design/">Design</a></li>
+      <li><a href="/development/">Development</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="about">
+  <div class="prose">
+  <h1>About us</h1>
+    <p>B-Tuff is a personalized solutions firm. We offer AI consulting and training, web design, and app development, built around how you actually work.</p>
+    <p>Every project starts with a conversation about your business, not a sales pitch. We use plain language and keep the work practical. Whether you need a full site, a simple assistant, or one stubborn problem fixed, no job is too small.</p>
+    <p>B-Tuff is owned by Brian Fina. We have offices in Saranac Lake, New York, and in Shelburne, Vermont.</p>
+    <p>Sister brands include <a href="https://plinymiller.com/">Pliny Miller Design</a> and <a href="https://891consulting.com/">891&nbsp;Consulting</a>. Prep4Me, a shelter-in-place planning app, is a B-Tuff product and is coming soon.</p>
+    <h2>What we do</h2>
+    <ul>
+      <li>Solutions: AI consulting and training, and help with business processes</li>
+      <li>Design: websites, including builds, refreshes, and care</li>
+      <li>Development: custom iOS and Android apps</li>
+    </ul>
+  </div>
+  <p class="actions">
+    <a class="book-btn" href="/book/">Book a call</a>
+    <a class="pricing-btn" href="mailto:info@b-tuff.co?subject=Contact%20request">Contact us</a>
+  </p>
+</main>
+<footer>
+  <nav id="socials" class="social" aria-label="B-Tuff on social media">
+    <noscript>
+      <ul class="social-list">
+        <li><a class="noscript-label" href="https://www.instagram.com/btuffllc/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a class="noscript-label" href="https://www.facebook.com/people/B-Tuff-LLC/61597159070510/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a class="noscript-label" href="https://www.youtube.com/@btuffllc" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+        <li><a class="noscript-label" href="https://rumble.com/c/c-7992626" target="_blank" rel="noopener noreferrer">Rumble</a></li>
+        <li><a class="noscript-label" href="https://www.alignable.com/shelburne-vt/b-tuff-llc" target="_blank" rel="noopener noreferrer">Alignable</a></li>
+      </ul>
+    </noscript>
+  </nav>
+  <p class="offices pm-loc">Saranac Lake NY <svg class="pm-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1.15em" height="1.15em" role="img" aria-label="Pliny Miller" focusable="false"><title>Pliny Miller</title><path fill="currentColor" fill-rule="evenodd" d="M0 0H16V16H0ZM2.4 3.4H7.3V8.6H4.3V12.6H2.4ZM4.3 5.1V6.9H5.5V5.1ZM8.2 3.4H10.1L11.05 6.6L12 3.4H13.9V12.6H12.2V7.4L11.05 10.4L9.9 7.4V12.6H8.2Z"/></svg> Shelburne VT</p>
+  <p class="legal"><a href="/privacy/">Privacy</a></p>
+</footer>
+<!-- Set enabled to true to show a platform once its @btuffllc account is live. Also add that URL to Organization.sameAs above. -->
+<script type="application/json" id="socials-config">
+[
+  {"platform": "Instagram", "url": "https://www.instagram.com/btuffllc/", "enabled": true},
+  {"platform": "TikTok", "url": "https://www.tiktok.com/@btuffllc", "enabled": false},
+  {"platform": "X", "url": "https://x.com/btuffllc", "enabled": false},
+  {"platform": "Facebook", "url": "https://www.facebook.com/people/B-Tuff-LLC/61597159070510/", "enabled": true},
+  {"platform": "YouTube", "url": "https://www.youtube.com/@btuffllc", "enabled": true},
+  {"platform": "Rumble", "url": "https://rumble.com/c/c-7992626", "enabled": true},
+  {"platform": "Alignable", "url": "https://www.alignable.com/shelburne-vt/b-tuff-llc", "enabled": true}
+]
+</script>
+<script src="/socials.js"></script>
+<script src="/menu.js"></script>
+
+</body>
+</html>

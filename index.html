@@ -35,6 +35,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/menu.css">
 
 <script type="application/ld+json">
 {
@@ -79,12 +80,37 @@
   * { box-sizing: border-box; }
   html, body { height: 100%; }
   body { margin: 0; background: #0A0D12 url("btuff-hero-dark-1920x1080.jpg") center / cover no-repeat; color: #fff; font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; display: grid; grid-template-rows: 22vh 56vh 22vh; }
-  header { display: flex; align-items: center; padding: 0 clamp(20px, 4vw, 48px); }
-  .mark { display: inline-flex; flex-direction: column; gap: 10px; align-items: flex-start; max-width: 100%; padding: 6px 24px 6px 0; cursor: default; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(20px, 4vw, 48px); }
+  .mark { display: inline-flex; flex-direction: column; gap: 10px; align-items: flex-start; max-width: calc(100% - 60px); padding: 6px 24px 6px 0; cursor: default; }
   h1 { margin: 0; }
   .logo { display: block; width: clamp(200px, 26vw, 360px); height: auto; }
   .subline { margin: 0; font-size: clamp(1rem, 1.5vw, 1.1rem); font-weight: 500; line-height: 1.3; color: #fff; }
   .subline span { margin: 0 0.45em; opacity: 0.7; }
+  .subline a,
+  .mark .subline a,
+  .mark:hover .subline a,
+  .mark:focus-within .subline a,
+  .mark.show .subline a {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+    opacity: 1;
+    transition: border-color .2s ease;
+  }
+  .subline a:hover,
+  .mark .subline a:hover {
+    border-bottom-color: rgba(255, 255, 255, 0.75);
+  }
+  .subline a:focus-visible,
+  .mark .subline a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
   .mark a { color: #fff; font-size: 0.85rem; letter-spacing: 0.04em; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.6); padding-bottom: 1px; opacity: 0; transition: opacity .2s ease; }
   .mark:hover a, .mark:focus-within a, .mark.show a { opacity: 1; }
   .mark a:hover { border-color: #fff; }
@@ -113,7 +139,7 @@
   .social-list svg { width: 22px; height: 22px; fill: currentColor; display: block; pointer-events: none; }
   .social-list .noscript-label { font-size: 0.8rem; letter-spacing: 0.04em; }
   @media (prefers-reduced-motion: reduce) {
-    .mark a, .social-list a { transition: none; }
+    .mark a, .social-list a, .subline a { transition: none; }
     .rotator-line { transition: opacity .6s ease, visibility .6s ease; }
   }
 .pm-loc{white-space:nowrap}.pm-mark{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .15em}
@@ -152,8 +178,19 @@
 <header>
   <div class="mark" id="mark">
     <h1><img class="logo" src="btuff-logo-white.png" width="1185" height="138" alt="B-Tuff"></h1>
-    <p class="subline">Solutions <span aria-hidden="true">|</span> Design <span aria-hidden="true">|</span> Development</p>
+    <p class="subline"><a href="/solutions/">Solutions</a> <span aria-hidden="true">|</span> <a href="/design/">Design</a> <span aria-hidden="true">|</span> <a href="/development/">Development</a></p>
   </div>
+  <nav class="site-nav" id="site-nav" aria-label="Site">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="menu-bars" aria-hidden="true"></span>
+    </button>
+    <ul class="menu" id="site-menu">
+      <li><a href="/about/">About us</a></li>
+      <li><a href="/solutions/">Solutions</a></li>
+      <li><a href="/design/">Design</a></li>
+      <li><a href="/development/">Development</a></li>
+    </ul>
+  </nav>
 </header>
 <main class="hero">
   <div class="hero-copy">
@@ -331,5 +368,6 @@
     applyMotion();
   })();
 </script>
+<script src="/menu.js"></script>
 </body>
 </html>
