@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WBbrd3PLz6yuGbO6t/OnpvwKXNP3p+R218hwZ2ByPPA=' 'sha256-z6VHzEgU2Vj7ZBzwS0JAZ/VCIog9vQlM2hVxeqvg0O8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WBbrd3PLz6yuGbO6t/OnpvwKXNP3p+R218hwZ2ByPPA=' 'sha256-z6VHzEgU2Vj7ZBzwS0JAZ/VCIog9vQlM2hVxeqvg0O8=' 'sha256-ktVD/fTM+t03XRg5BvLhMmnzeg5SxAxy/xEllbMQd2Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -90,7 +90,17 @@
   .family { margin: 0; font-size: 0.72rem; letter-spacing: 0.08em; color: #8f8f94; display: flex; flex-wrap: wrap; gap: 0 1.3em; }
   .mark .family a { opacity: 1; color: #a8a8ad; font-size: inherit; letter-spacing: inherit; border-bottom-color: transparent; padding: 5px 0 1px; }
   .mark .family a:hover { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.6); }
-  .photo { background: transparent; }
+  .hero { display: flex; align-items: center; padding: 0 clamp(20px, 4vw, 48px); }
+  .hero-copy { width: min(100%, max-content); }
+  .anchor { margin: 0 0 0.6rem; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 500; line-height: 1.3; text-wrap: balance; }
+  .rotator { position: relative; max-width: 100%; }
+  .rotator:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .rotator-stage { display: grid; width: min(100%, max-content); }
+  .rotator-line { grid-area: 1 / 1; margin: 0; max-width: 100%; font-size: clamp(1.0625rem, 1.8vw, 1.25rem); line-height: 1.35; color: #fff; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s ease; }
+  .rotator-line.is-current { opacity: 1; visibility: visible; }
+  .rotator.is-static .rotator-stage { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  .rotator.is-static .rotator-line { grid-area: auto; opacity: 1; visibility: visible; transition: none; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   footer { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 0 clamp(20px, 4vw, 48px) clamp(14px, 3vh, 28px); }
   .offices { margin: 0; font-size: 0.72rem; letter-spacing: 0.05em; color: #8f8f94; text-align: center; }
   .social { width: 100%; }
@@ -101,7 +111,7 @@
   .social-list svg { width: 22px; height: 22px; fill: currentColor; display: block; pointer-events: none; }
   .social-list .noscript-label { font-size: 0.8rem; letter-spacing: 0.04em; }
   @media (prefers-reduced-motion: reduce) {
-    .mark a, .social-list a { transition: none; }
+    .mark a, .social-list a, .rotator-line { transition: none; }
   }
 .pm-loc{white-space:nowrap}.pm-mark{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .15em}
   .actions { align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 10px; max-width: 100%; }
@@ -143,7 +153,27 @@
     <a href="mailto:info@b-tuff.co">Contact us</a>
   </div>
 </header>
-<main class="photo" aria-hidden="true"></main>
+<main class="hero">
+  <div class="hero-copy">
+    <p class="anchor">Built around how you actually work.</p>
+    <div class="rotator" id="rotator" aria-live="off">
+      <ul class="visually-hidden">
+        <li>Reduced operating expenses.</li>
+        <li>Increased sales conversion.</li>
+        <li>Lower customer service costs.</li>
+        <li>Faster employee productivity.</li>
+        <li>Automated business processes.</li>
+      </ul>
+      <div class="rotator-stage" aria-hidden="true">
+        <p class="rotator-line is-current">Reduced operating expenses.</p>
+        <p class="rotator-line">Increased sales conversion.</p>
+        <p class="rotator-line">Lower customer service costs.</p>
+        <p class="rotator-line">Faster employee productivity.</p>
+        <p class="rotator-line">Automated business processes.</p>
+      </div>
+    </div>
+  </div>
+</main>
 <footer>
   <p class="actions">
     <a class="book-btn" href="/book/">Book a call</a>
@@ -213,6 +243,79 @@
       ul.appendChild(li);
     });
     if (ul.childNodes.length) nav.appendChild(ul);
+  })();
+</script>
+<script>
+  // Cycle the outcome under the fixed tagline. Without this script the
+  // first line stays put. Reduced motion lists every line instead.
+  (function () {
+    var rotator = document.getElementById("rotator");
+    if (!rotator) return;
+    var lines = rotator.querySelectorAll(".rotator-line");
+    if (lines.length < 2) return;
+    var block = rotator.closest(".hero-copy") || rotator;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var index = 0;
+    var timer = null;
+    var hovering = false;
+    var focusing = false;
+    var HOLD = 4000;
+
+    function show(next) {
+      lines[index].classList.remove("is-current");
+      index = next;
+      lines[index].classList.add("is-current");
+    }
+
+    function stop() {
+      if (!timer) return;
+      window.clearInterval(timer);
+      timer = null;
+    }
+
+    function start() {
+      if (timer || hovering || focusing || reduce.matches) return;
+      timer = window.setInterval(function () {
+        show((index + 1) % lines.length);
+      }, HOLD);
+    }
+
+    function applyMotion(reduced) {
+      stop();
+      if (reduced) {
+        rotator.classList.add("is-static");
+        rotator.removeAttribute("tabindex");
+        return;
+      }
+      rotator.classList.remove("is-static");
+      rotator.tabIndex = 0;
+      start();
+    }
+
+    block.addEventListener("mouseenter", function () {
+      hovering = true;
+      stop();
+    });
+    block.addEventListener("mouseleave", function () {
+      hovering = false;
+      start();
+    });
+    block.addEventListener("focusin", function () {
+      focusing = true;
+      stop();
+    });
+    block.addEventListener("focusout", function () {
+      focusing = false;
+      start();
+    });
+
+    if (typeof reduce.addEventListener === "function") {
+      reduce.addEventListener("change", function () {
+        applyMotion(reduce.matches);
+      });
+    }
+
+    applyMotion(reduce.matches);
   })();
 </script>
 </body>
