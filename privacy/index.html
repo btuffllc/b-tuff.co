@@ -62,12 +62,12 @@
   .text-link { color: #fff; font-size: 0.85rem; letter-spacing: 0.04em; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.6); padding-bottom: 1px; }
   .text-link:hover { border-bottom-color: #fff; }
   .text-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; max-width: 100%; }
+  .actions { align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 10px; max-width: 100%; }
   .actions a { text-decoration: none; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
-  .book-btn { background: #fff; color: #0A0D12; border: 1px solid #fff; }
-  .book-btn:hover, .book-btn:focus-visible { background: transparent; color: #fff; }
-  .pricing-btn { color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); }
-  .pricing-btn:hover, .pricing-btn:focus-visible { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+  .book-btn, .pricing-btn, .login-btn { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); }
+  .book-btn:hover, .book-btn:focus-visible, .pricing-btn:hover, .pricing-btn:focus-visible, .login-btn:hover, .login-btn:focus-visible { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+  .actions .login-btn { flex: 0 0 auto; font: inherit; cursor: pointer; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
+  .actions .login-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   main { flex: 1 0 auto; width: min(880px, 100%); padding: 12px clamp(20px, 4vw, 48px) 48px; }
   h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 4vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
@@ -129,10 +129,6 @@
     <a class="logo-link" href="/"><img class="logo" src="/btuff-logo-white.png" width="1185" height="138" alt="B-Tuff"></a>
     <p class="family"><a href="https://plinymiller.com/">Pliny Miller Design</a><a href="https://891consulting.com/">891 Consulting</a><a href="https://prep4me.app/">Prep4Me</a></p>
     <a class="text-link" href="mailto:info@b-tuff.co">Contact us</a>
-    <p class="actions">
-      <a class="book-btn" href="/book/">Book a call</a>
-      <a class="pricing-btn" href="mailto:info@b-tuff.co?subject=Pricing%20request">Email for pricing</a>
-    </p>
   </div>
 </header>
 <main class="prose">
@@ -141,6 +137,11 @@
   <p>When you schedule a call, Cal.com handles bookers' details. See <a href="https://cal.com/privacy">Cal.com's privacy policy</a>.</p>
 </main>
 <footer>
+  <p class="actions">
+    <a class="book-btn" href="/book/">Book a call</a>
+    <a class="pricing-btn" href="mailto:info@b-tuff.co?subject=Contact%20request">Contact us</a>
+    <button type="button" class="login-btn">Client login</button>
+  </p>
   <nav id="socials" class="social" aria-label="B-Tuff on social media">
     <noscript>
       <ul class="social-list">

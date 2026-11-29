@@ -63,12 +63,12 @@
   .logo-link { display: inline-block; line-height: 0; border-radius: 2px; }
   .logo-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .logo { display: block; width: clamp(200px, 26vw, 360px); height: auto; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 28px 0 0; max-width: 100%; }
+  .actions { align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 10px; max-width: 100%; }
   .actions a { text-decoration: none; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
-  .book-btn { background: #fff; color: #0A0D12; border: 1px solid #fff; }
-  .book-btn:hover, .book-btn:focus-visible { background: transparent; color: #fff; }
-  .pricing-btn { color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); }
-  .pricing-btn:hover, .pricing-btn:focus-visible { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+  .book-btn, .pricing-btn, .login-btn { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); }
+  .book-btn:hover, .book-btn:focus-visible, .pricing-btn:hover, .pricing-btn:focus-visible, .login-btn:hover, .login-btn:focus-visible { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+  .actions .login-btn { flex: 0 0 auto; font: inherit; cursor: pointer; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
+  .actions .login-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   main { flex: 1 0 auto; width: min(880px, 100%); padding: 12px clamp(20px, 4vw, 48px) 48px; }
   h1 { margin: 0 0 16px; font-size: clamp(1.7rem, 4vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
@@ -131,12 +131,13 @@
       <li>Help with day-to-day business processes</li>
     </ul>
   </div>
+</main>
+<footer>
   <p class="actions">
     <a class="book-btn" href="/book/">Book a call</a>
     <a class="pricing-btn" href="mailto:info@b-tuff.co?subject=Contact%20request">Contact us</a>
+    <button type="button" class="login-btn">Client login</button>
   </p>
-</main>
-<footer>
   <nav id="socials" class="social" aria-label="B-Tuff on social media">
     <noscript>
       <ul class="social-list">
