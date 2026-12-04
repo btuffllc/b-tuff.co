@@ -10,11 +10,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../portal.css">
-  
 </head>
 <body class="login-page">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="draft-banner">DRAFT MOCKUP · Sample data · Example client</div>
+  <div class="draft-banner">DRAFT MOCKUP · Placeholder sign-in · No email is sent</div>
   <div class="login-wrap">
     <main id="main" class="login-card">
       <div class="brand">
@@ -22,36 +21,46 @@
         <img class="brand-word" src="../btuff-logo-white.png" alt="B-Tuff">
       </div>
       <h1>Client login</h1>
-      <p class="tagline">Built around how you actually work.</p>
-      <div class="callout" id="login-error" hidden>Sign-in didn’t work. Check your details, or contact B-Tuff to reset.</div>
-      <div class="callout" id="login-noop" hidden>This mock does not sign anyone in. Use View dashboard preview to look around.</div>
+      <p class="tagline">We'll email you a sign-in link. Access is by invitation.</p>
+
+      <div class="callout" id="login-expired" hidden role="alert">
+        This sign-in link has expired. Enter your email to request a new one.
+      </div>
+      <div class="callout" id="login-error" hidden role="alert">
+        We couldn't send a sign-in link. Check the address, or <a href="/contact/">contact us</a> for help.
+      </div>
+
+      <div id="login-sent" hidden>
+        <h2 id="sent-heading" tabindex="-1">Check your email</h2>
+        <p id="sent-status" role="status">If <strong id="sent-email">that address</strong> is invited, a sign-in link is on its way. The link expires after a short time.</p>
+        <p class="helper">If two-factor authentication is on your account, you will be asked for your authenticator code after you open the link.</p>
+        <p class="placeholder-note">This is a placeholder. No email was sent, and no one is signed in.</p>
+        <p class="btn-row">
+          <a class="btn btn-primary" id="open-link-preview" href="../">Open the sign-in link (preview)</a>
+          <button type="button" class="btn btn-secondary" id="use-another-email">Use a different email</button>
+        </p>
+      </div>
+
       <form id="login-form" action="#" method="post" novalidate>
         <div class="field">
-          <label for="username">Username</label>
-          <input id="username" name="username" type="text" autocomplete="username" spellcheck="false">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="none" required aria-describedby="email-hint">
+          <p class="field-hint" id="email-hint">Use the email address B-Tuff invited.</p>
+          <p class="field-error" id="email-error" hidden></p>
         </div>
-        <div class="field">
-          <label for="password">Password</label>
-          <div class="pw-wrap">
-            <input id="password" name="password" type="password" autocomplete="current-password">
-            <button type="button" class="pw-toggle" id="show-password" aria-pressed="false" aria-controls="password">Show</button>
-          </div>
-        </div>
-        <label class="check" for="remember">
-          <input id="remember" name="remember" type="checkbox">
-          Remember me on this device
-        </label>
-        <button class="btn btn-primary" type="submit">Sign in</button>
+        <p id="login-sending" class="login-status" hidden role="status">Sending your sign-in link…</p>
+        <button class="btn btn-primary" type="submit" id="login-submit">Email me a sign-in link</button>
+        <p class="placeholder-note">This preview does not send email or sign anyone in.</p>
       </form>
-      <p class="helper">Access is by invitation. Need access? <a href="mailto:admin@b-tuff.co">Email us</a>.</p>
-      <p class="helper"><a href="mailto:admin@b-tuff.co">Contact B-Tuff to reset</a> <span class="proposal">Proposed, pending Brian’s OK</span></p>
+
+      <p class="helper">Need access? <a href="/contact/">Contact us</a>.</p>
       <p class="preview-link"><a class="btn btn-secondary" href="../">View dashboard preview</a></p>
     </main>
   </div>
   <footer class="site-foot">
-    <a href="https://plinymiller.com/" rel="noopener">Pliny Miller Design</a> · a <a class="pm-btuff-company" href="https://b-tuff.co/" rel="noopener" aria-label="B-Tuff Company"><img class="btuff-logo" src="/btuff-logo-white.svg" alt="B-Tuff" width="69" height="8"> company</a> &middot; <span class="copy">&copy; 2026 B-Tuff LLC</span>
-    · Draft mockup, not a live service
-    · <a href="../notes/">Implementation note for Brian</a>
+    <p class="login-office">Shelburne, VT</p>
+    <p><a href="https://plinymiller.com/" rel="noopener">Pliny Miller Design</a> · a <a class="pm-btuff-company" href="https://b-tuff.co/" rel="noopener" aria-label="B-Tuff Company"><img class="btuff-logo" src="/btuff-logo-white.svg" alt="B-Tuff" width="69" height="8"> company</a> &middot; <span class="copy">&copy; 2026 B-Tuff LLC</span>
+    · Preview with sample data, not a live service</p>
   </footer>
   <script src="../portal.js"></script>
 </body>

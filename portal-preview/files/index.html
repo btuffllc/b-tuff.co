@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../portal.css">
+  <link rel="stylesheet" href="../portal-fonts.css">
   
 </head>
 <body>
@@ -43,7 +44,7 @@
           <p class="limits">Accepted types: PDF, DOC, DOCX, XLS, XLSX, PNG, JPG, ZIP, TXT, CSV. Maximum 25 MB per file.</p>
           <div class="lock-row">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1" stroke="#C5CAD0" stroke-width="1.5"/><path d="M5 7V5.2A3 3 0 0 1 11 5.2V7" stroke="#C5CAD0" stroke-width="1.5" fill="none"/></svg>
-            <p>Placeholder, to be confirmed after the backend is chosen: files would be stored in a private bucket on the host we select, visible only to your account and to B-Tuff. Brian is the person who acts on what you send. This page is a mock and does not upload or store files.</p>
+            <p>Files you send would be visible only to your account and to B-Tuff. This page is a preview and does not upload or store files.</p>
           </div>
           <div class="field" style="margin:12px 0 0">
             <label class="label" for="file-input">Choose files</label>
@@ -51,8 +52,8 @@
           </div>
         </div>
         <div class="field note-field">
-          <label for="brian-note">Add a note for Brian (optional)</label>
-          <textarea id="brian-note" name="note" rows="3" placeholder="Context that should travel with these files"></textarea>
+          <label for="bt-note">Add a note for B-Tuff (optional)</label>
+          <textarea id="bt-note" name="note" rows="3" placeholder="Context that should travel with these files"></textarea>
         </div>
         <h2>Uploads in this session</h2>
         <ul class="file-list" id="upload-list"></ul>
@@ -72,8 +73,7 @@
   </div>
   <footer class="site-foot">
     <a href="https://plinymiller.com/" rel="noopener">Pliny Miller Design</a> · a <a class="pm-btuff-company" href="https://b-tuff.co/" rel="noopener" aria-label="B-Tuff Company"><img class="btuff-logo" src="/btuff-logo-white.svg" alt="B-Tuff" width="69" height="8"> company</a> &middot; <span class="copy">&copy; 2026 B-Tuff LLC</span>
-    · Draft mockup, not a live service
-    · <a href="../notes/">Implementation note for Brian</a>
+    · Preview with sample data, not a live service
   </footer>
   <script src="../portal.js"></script>
 </body>

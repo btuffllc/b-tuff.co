@@ -14,33 +14,114 @@
     return (bytes / 1048576).toFixed(1).replace(/\.0$/, "") + " MB";
   }
 
-  /* Login: show-password, error state, no fake auth */
+  /* Login: magic-link placeholder. No network, no real auth. */
   function initLogin() {
     var form = qs("#login-form");
     if (!form) return;
 
-    var pw = qs("#password");
-    var toggle = qs("#show-password");
-    if (toggle && pw) {
-      toggle.addEventListener("click", function () {
-        var show = pw.type === "password";
-        pw.type = show ? "text" : "password";
-        toggle.setAttribute("aria-pressed", show ? "true" : "false");
-        toggle.textContent = show ? "Hide" : "Show";
-      });
+    var email = qs("#email");
+    var submit = qs("#login-submit");
+    var fieldError = qs("#email-error");
+    var sendError = qs("#login-error");
+    var expired = qs("#login-expired");
+    var sending = qs("#login-sending");
+    var sentPanel = qs("#login-sent");
+    var sentEmail = qs("#sent-email");
+    var sentHeading = qs("#sent-heading");
+    var useAnother = qs("#use-another-email");
+    var query = params();
+    var state = query.get("state") || query.get("error") || "";
+
+    function setFieldError(message) {
+      if (!email) return;
+      if (message) {
+        email.setAttribute("aria-invalid", "true");
+        email.setAttribute("aria-describedby", "email-hint email-error");
+        if (fieldError) {
+          fieldError.hidden = false;
+          fieldError.textContent = message;
+        }
+      } else {
+        email.removeAttribute("aria-invalid");
+        email.setAttribute("aria-describedby", "email-hint");
+        if (fieldError) {
+          fieldError.hidden = true;
+          fieldError.textContent = "";
+        }
+      }
     }
 
-    if (params().get("state") === "error") {
-      var err = qs("#login-error");
-      if (err) err.hidden = false;
+    function setSending(on) {
+      if (sending) sending.hidden = !on;
+      form.setAttribute("aria-busy", on ? "true" : "false");
+      if (email) email.disabled = on;
+      if (submit) {
+        submit.disabled = on;
+        submit.textContent = on ? "Sending sign-in link…" : "Email me a sign-in link";
+      }
+    }
+
+    function showSent(address, moveFocus) {
+      form.hidden = true;
+      if (sendError) sendError.hidden = true;
+      if (expired) expired.hidden = true;
+      if (sentEmail) sentEmail.textContent = address || "that address";
+      if (sentPanel) sentPanel.hidden = false;
+      setSending(false);
+      if (moveFocus && sentHeading && sentHeading.focus) sentHeading.focus();
+    }
+
+    function showForm() {
+      form.hidden = false;
+      if (sentPanel) sentPanel.hidden = true;
+      setSending(false);
+      setFieldError("");
+      if (email && email.focus) email.focus();
+    }
+
+    function validEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    if (state === "error") {
+      if (sendError) sendError.hidden = false;
+    }
+    if (state === "expired") {
+      if (expired) expired.hidden = false;
+    }
+    if (state === "sending") {
+      setSending(true);
+    }
+    if (state === "sent") {
+      showSent(query.get("email") || "that address", false);
+    }
+
+    if (useAnother) {
+      useAnother.addEventListener("click", function () {
+        showForm();
+      });
     }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var note = qs("#login-noop");
-      if (note) note.hidden = false;
-      var err = qs("#login-error");
-      if (err) err.hidden = true;
+      if (sendError) sendError.hidden = true;
+      var value = email ? String(email.value || "").trim() : "";
+      if (!value) {
+        setFieldError("Enter the email address B-Tuff invited.");
+        if (email) email.focus();
+        return;
+      }
+      if (!validEmail(value)) {
+        setFieldError("Enter a valid email address.");
+        if (email) email.focus();
+        return;
+      }
+      setFieldError("");
+      setSending(true);
+      var wait = reduceMotion ? 0 : 700;
+      window.setTimeout(function () {
+        showSent(value, true);
+      }, wait);
     });
   }
 
@@ -231,7 +312,7 @@
       updated: "Nov 28, 2026",
       messages: [
         { who: "Example client", when: "Nov 28, 2026, 9:14 AM CT", text: "Can you confirm whether this month’s invoice includes the homepage revisions?" },
-        { who: "Brian", when: "Nov 28, 2026, 2:02 PM CT", text: "Yes. The November invoice covers the homepage revisions through Nov 21. I can send a line-item breakdown if you want it." }
+        { who: "B-Tuff", when: "Nov 28, 2026, 2:02 PM CT", text: "Yes. The November invoice covers the homepage revisions through Nov 21. We can send a line-item breakdown if you want it." }
       ]
     },
     "BT-0003": {
@@ -241,7 +322,7 @@
       updated: "Nov 26, 2026",
       messages: [
         { who: "Example client", when: "Nov 26, 2026, 10:02 AM CT", text: "Please add Jordan to the project updates. Same company, same files." },
-        { who: "Brian", when: "Nov 26, 2026, 11:40 AM CT", text: "Noted. I’ll issue access once I have Jordan’s email, and I’ll write back here when it’s ready." }
+        { who: "B-Tuff", when: "Nov 26, 2026, 11:40 AM CT", text: "Noted. We’ll issue access once we have Jordan’s email, and we’ll write back here when it’s ready." }
       ]
     },
     "BT-0002": {
@@ -260,7 +341,7 @@
       updated: "Nov 12, 2026",
       messages: [
         { who: "Example client", when: "Nov 10, 2026, 3:05 PM CT", text: "The About page draft looks right. One typo in the second paragraph, otherwise you’re good to publish." },
-        { who: "Brian", when: "Nov 12, 2026, 9:30 AM CT", text: "Typo is fixed and the page is up. I’m closing this case. Open a new one if anything else comes up." }
+        { who: "B-Tuff", when: "Nov 12, 2026, 9:30 AM CT", text: "Typo is fixed and the page is up. We’re closing this case. Open a new one if anything else comes up." }
       ]
     }
   };

@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal-fonts.css">
   
 </head>
 <body>
@@ -46,7 +47,7 @@
             <dt>Start date</dt>
             <dd>March 3, 2026</dd>
             <dt>Point of contact</dt>
-            <dd>Brian</dd>
+            <dd>Your B-Tuff team</dd>
             <dt>Next milestone</dt>
             <dd>Homepage review, week of December 8, 2026</dd>
           </dl>
@@ -92,7 +93,7 @@
         </section>
 
         <section class="card" aria-labelledby="txn-h" data-dash-txn>
-          <h2 id="txn-h">Transactions <span class="proposal">Proposed, pending Brian’s OK</span></h2>
+          <h2 id="txn-h">Transactions</h2>
           <div id="dash-txn-empty">
             <p>Invoices appear here after your first project.</p>
             <p class="btn-row"><a class="btn btn-secondary" href="transactions/">View transactions</a> <a class="btn btn-ghost" id="dash-show-sample" href="transactions/?preview=1">Preview with sample data</a></p>
@@ -118,38 +119,25 @@
         </section>
 
         <section class="card span-2" aria-labelledby="sup-h">
-          <h2 id="sup-h">Support <span class="proposal">Proposed, pending Brian’s OK</span></h2>
+          <h2 id="sup-h">Support</h2>
           <dl class="meta-list">
             <dt>Active cases</dt>
             <dd>3 (New, In progress, or Waiting on you)</dd>
             <dt>Newest case</dt>
             <dd>BT-0004 Invoice question · <span class="status status-waiting"><i aria-hidden="true"></i> Waiting on you</span></dd>
           </dl>
-          <p class="lede" style="margin:12px 0 0">Brian is the only person who replies in the portal. You see case number, title, status, last update, and Brian’s replies. Internal notes stay off this screen.</p>
+          <p class="lede" style="margin:12px 0 0">You see case number, title, status, last update, and replies from B-Tuff.</p>
           <p class="btn-row">
             <a class="btn btn-secondary" href="support/">View my cases</a>
             <a class="btn btn-primary" href="support/#new-case">New case</a>
           </p>
         </section>
       </div>
-
-      <div class="note-panel">
-        <details>
-          <summary>Implementation note for Brian</summary>
-          <div class="body">
-            <p>A real portal cannot be pure static GitHub Pages. It needs a hosted backend for invite-only sign-in and private storage for uploads (for example Supabase Auth plus private Storage with row-level security, or Cloudflare Access). Cases would live in a Notion Support Cases database that Business Ops owns.</p>
-            <p>No passwords belong in the repo. Credentials would be handed to clients by Brian only. The Client login button on the public site stays unlinked until you approve a real build.</p>
-            <p>A real build needs Chief Wallace’s review of the sign-in approach, and your approval of any cost under the $500 per month cap.</p>
-            <p><a href="notes/">Read the full implementation note.</a></p>
-          </div>
-        </details>
-      </div>
     </main>
   </div>
   <footer class="site-foot">
     <a href="https://plinymiller.com/" rel="noopener">Pliny Miller Design</a> · a <a class="pm-btuff-company" href="https://b-tuff.co/" rel="noopener" aria-label="B-Tuff Company"><img class="btuff-logo" src="/btuff-logo-white.svg" alt="B-Tuff" width="69" height="8"> company</a> &middot; <span class="copy">&copy; 2026 B-Tuff LLC</span>
-    · Draft mockup, not a live service
-    · <a href="notes/">Implementation note for Brian</a>
+    · Preview with sample data, not a live service
   </footer>
   <script src="portal.js"></script>
 </body>
