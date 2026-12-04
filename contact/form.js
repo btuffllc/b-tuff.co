@@ -127,7 +127,7 @@
     showStatus(
       "error",
       "Your message wasn't sent.",
-      "Something went wrong. Try again, or email <a href=\"mailto:admin@b-tuff.co\">admin@b-tuff.co</a>."
+      "Something went wrong. Try again, or email <a href=\"mailto:info@b-tuff.co\">info@b-tuff.co</a>."
     );
     statusEl.focus();
   }
