@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Contact us | B-Tuff</title>
+<meta name="description" content="Send a message to B-Tuff. We'll get back to you within one business day. Based in Shelburne, VT.">
+<link rel="canonical" href="https://b-tuff.co/contact/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="B-Tuff LLC">
+<meta name="theme-color" content="#0a0d12">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="B-Tuff">
+<meta property="og:title" content="Contact us | B-Tuff">
+<meta property="og:description" content="Send a message to B-Tuff. We'll get back to you within one business day. Based in Shelburne, VT.">
+<meta property="og:url" content="https://b-tuff.co/contact/">
+<meta property="og:image" content="https://b-tuff.co/btuff-og-1200x630.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="B-Tuff wordmark on a dark background, with the line Built around how you actually work.">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact us | B-Tuff">
+<meta name="twitter:description" content="Send a message to B-Tuff. We'll get back to you within one business day. Based in Shelburne, VT.">
+<meta name="twitter:image" content="https://b-tuff.co/btuff-og-1200x630.png">
+<meta name="twitter:image:alt" content="B-Tuff wordmark on a dark background, with the line Built around how you actually work.">
+
+<meta name="apple-mobile-web-app-title" content="B-Tuff">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/menu.css">
+
+<style>
+  * { box-sizing: border-box; }
+  html { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #0A0D12 url("/btuff-hero-dark-1920x1080.jpg") center / cover no-repeat;
+    color: #fff;
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+  }
+  img { max-width: 100%; height: auto; }
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: clamp(20px, 4vh, 40px) clamp(20px, 4vw, 48px) 8px;
+  }
+  .mark { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; max-width: calc(100% - 60px); }
+  .logo-link { display: inline-block; line-height: 0; border-radius: 2px; }
+  .logo-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .logo { display: block; width: clamp(200px, 26vw, 360px); height: auto; }
+  .actions { align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 10px; max-width: 100%; }
+  .actions a { text-decoration: none; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
+  .book-btn, .pricing-btn, .login-btn { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); }
+  .book-btn:hover, .book-btn:focus-visible, .pricing-btn:hover, .pricing-btn:focus-visible, .login-btn:hover, .login-btn:focus-visible { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+  .actions .login-btn { flex: 0 0 auto; font: inherit; cursor: pointer; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
+  .actions .login-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .actions a[aria-current="page"] { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+  main { flex: 1 0 auto; width: min(1040px, 100%); padding: clamp(28px, 5vh, 56px) clamp(20px, 4vw, 48px) 48px; }
+  .layout { display: grid; gap: 36px; }
+  @media (min-width: 880px) {
+    .layout { grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 0.65fr); gap: 56px; align-items: start; }
+  }
+  h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 4vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+  .lede { margin: 0 0 28px; max-width: 42rem; color: #e8e8ea; text-wrap: pretty; }
+  .aside h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.02em; color: #fff; }
+  .aside p { margin: 0 0 22px; color: #e8e8ea; }
+  .aside a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.6); padding-bottom: 1px; }
+  .aside a:hover { border-bottom-color: #fff; }
+  .aside a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  @media (min-width: 880px) {
+    .aside { border-left: 1px solid rgba(255, 255, 255, 0.2); padding: 4px 0 0 32px; }
+  }
+  .field { margin: 0 0 18px; }
+  .field-row { display: grid; gap: 18px; }
+  @media (min-width: 640px) {
+    .field-row { grid-template-columns: 1fr 1fr; }
+  }
+  label, .label { display: block; margin: 0 0 6px; font-size: 0.92rem; font-weight: 500; letter-spacing: 0.01em; }
+  .hint { font-weight: 400; color: #8f8f94; }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    min-height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 2px;
+    background: rgba(10, 13, 18, 0.62);
+    color: #fff;
+    font: inherit;
+    appearance: none;
+  }
+  select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><path fill='white' d='M4.2 6.2 8 10l3.8-3.8 1.2 1.2L8 12.4 3 7.4z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+  }
+  textarea { min-height: 8.5rem; resize: vertical; line-height: 1.45; }
+  input::placeholder, textarea::placeholder { color: #8f8f94; }
+  input:hover, select:hover, textarea:hover { border-color: rgba(255, 255, 255, 0.75); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    border-color: #fff;
+  }
+  .field.is-invalid input,
+  .field.is-invalid select,
+  .field.is-invalid textarea { border-color: #e8a0a0; }
+  .error { display: none; margin: 6px 0 0; font-size: 0.88rem; color: #f2b8b8; }
+  .field.is-invalid .error { display: block; }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 8px 0 0; }
+  .submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid #fff;
+    border-radius: 2px;
+    background: #fff;
+    color: #0A0D12;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+  .submit:hover, .submit:focus-visible { background: #e8e8ea; }
+  .submit:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .submit:disabled { opacity: 0.65; cursor: not-allowed; }
+  .form-status { margin: 0 0 16px; }
+  .form-status[hidden] { display: none; }
+  .form-status.is-success,
+  .form-status.is-error { margin: 0 0 24px; max-width: 42rem; }
+  .form-status h2 { margin: 0 0 10px; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+  .form-status p { margin: 0 0 12px; color: #e8e8ea; }
+  .form-status.is-error p { color: #f2b8b8; }
+  .form-status a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.6); padding-bottom: 1px; }
+  .form-status a:hover { border-bottom-color: #fff; }
+  .form-status a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  footer { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 8px clamp(20px, 4vw, 48px) clamp(14px, 3vh, 28px); }
+  .offices { margin: 0; font-size: 0.72rem; letter-spacing: 0.05em; color: #8f8f94; text-align: center; }
+  .social { width: 100%; }
+  .social[hidden] { display: none; }
+  .social-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 4px; }
+  .social-list a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #fff; opacity: 0.82; border-radius: 50%; text-decoration: none; transition: opacity .2s ease, background-color .2s ease; }
+  .social-list a:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
+  .social-list a:focus-visible { opacity: 1; outline: 2px solid #fff; outline-offset: 3px; }
+  .social-list svg { width: 22px; height: 22px; fill: currentColor; display: block; pointer-events: none; }
+  .social-list .noscript-label { font-size: 0.8rem; letter-spacing: 0.04em; }
+  .legal { margin: 0; font-size: 0.72rem; letter-spacing: 0.08em; text-align: center; }
+  .legal a { color: #a8a8ad; text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 1px; }
+  .legal a:hover, .legal a[aria-current="page"] { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.6); }
+  .legal a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .pm-loc{white-space:nowrap}
+  noscript p { margin: 0 0 16px; max-width: 42rem; color: #e8e8ea; }
+  noscript a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.6); padding-bottom: 1px; }
+  @media (min-width: 800px) {
+    body { background-attachment: fixed; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .social-list a { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">
+    <a class="logo-link" href="/"><img class="logo" src="/btuff-logo-white.png" width="1185" height="138" alt="B-Tuff"></a>
+  </div>
+  <nav class="site-nav" id="site-nav" aria-label="Site">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span class="menu-bars" aria-hidden="true"></span>
+    </button>
+    <ul class="menu" id="site-menu">
+      <li><a href="/about/">About us</a></li>
+      <li><a href="/solutions/">Solutions</a></li>
+      <li><a href="/design/">Design</a></li>
+      <li><a href="/development/">Development</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="contact">
+  <div class="layout">
+    <div class="form-col">
+      <h1>Contact us</h1>
+      <p class="lede">Tell us a bit about what you need. We'll get back to you within one business day.</p>
+      <div class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+      <noscript>
+        <p>This form needs JavaScript. In the meantime, email <a href="mailto:admin@b-tuff.co">admin@b-tuff.co</a>.</p>
+      </noscript>
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <!-- Delivery uses Web3Forms, which emails brian@b-tuff.co. Replace the access_key value below with the key from that activation email. Until then, the form runs in preview mode and does not send mail. Get a free key at https://web3forms.com by entering brian@b-tuff.co. -->
+        <input type="hidden" name="access_key" id="access-key" value="REPLACE_WITH_WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="from_name" value="b-tuff.co contact form">
+        <input type="hidden" name="subject" id="mail-subject" value="b-tuff.co contact form">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="hp" aria-hidden="true">
+          <label for="company_website">Leave this field empty</label>
+          <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field" id="field-name">
+          <label for="name">Name <span class="hint">(required)</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required maxlength="120">
+          <p class="error" id="error-name"></p>
+        </div>
+
+        <div class="field" id="field-email">
+          <label for="email">Email <span class="hint">(required)</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required maxlength="254" inputmode="email" spellcheck="false">
+          <p class="error" id="error-email"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field" id="field-phone">
+            <label for="phone">Phone <span class="hint">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40" inputmode="tel">
+            <p class="error" id="error-phone"></p>
+          </div>
+          <div class="field" id="field-company">
+            <label for="company">Company <span class="hint">(optional)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization" maxlength="120">
+            <p class="error" id="error-company"></p>
+          </div>
+        </div>
+
+        <div class="field" id="field-topic">
+          <label for="topic">What can we help with? <span class="hint">(required)</span></label>
+          <select id="topic" name="What can we help with?" required>
+            <option value="">Select one</option>
+            <option value="Website design">Website design</option>
+            <option value="AI consulting">AI consulting</option>
+            <option value="IT solutions">IT solutions</option>
+            <option value="App development">App development</option>
+            <option value="Other">Other</option>
+          </select>
+          <p class="error" id="error-topic"></p>
+        </div>
+
+        <div class="field" id="field-message">
+          <label for="message">Message <span class="hint">(required)</span></label>
+          <textarea id="message" name="message" required maxlength="5000" rows="6"></textarea>
+          <p class="error" id="error-message"></p>
+        </div>
+
+        <div class="actions-row">
+          <button class="submit" type="submit" id="submit-btn">Send message</button>
+        </div>
+      </form>
+    </div>
+    <aside class="aside">
+      <h2>Office</h2>
+      <p>Shelburne, VT</p>
+      <h2>Email</h2>
+      <p><a href="mailto:admin@b-tuff.co">admin@b-tuff.co</a></p>
+      <h2>Prefer to talk</h2>
+      <p><a href="/book/">Book a call</a> if a short conversation would be easier.</p>
+    </aside>
+  </div>
+</main>
+<footer>
+  <p class="actions">
+    <a class="book-btn" href="/book/">Book a call</a>
+    <a class="pricing-btn" href="/contact/" aria-current="page">Contact us</a>
+    <button type="button" class="login-btn">Client login</button>
+  </p>
+  <nav id="socials" class="social" hidden aria-label="B-Tuff on social media">
+    <noscript>
+      <ul class="social-list">
+        <li><a class="noscript-label" href="https://www.instagram.com/btuffllc/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a class="noscript-label" href="https://www.facebook.com/people/B-Tuff-LLC/61597159070510/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a class="noscript-label" href="https://www.youtube.com/@btuffllc" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+        <li><a class="noscript-label" href="https://rumble.com/c/c-7992626" target="_blank" rel="noopener noreferrer">Rumble</a></li>
+        <li><a class="noscript-label" href="https://www.alignable.com/shelburne-vt/b-tuff-llc" target="_blank" rel="noopener noreferrer">Alignable</a></li>
+      </ul>
+    </noscript>
+  </nav>
+  <p class="offices"><span class="pm-loc">Shelburne, VT</span> &middot; Serving Northern New York and New England</p>
+  <p class="legal"><a href="/privacy/">Privacy</a></p>
+</footer>
+<!-- Set enabled to true to show a platform once its @btuffllc account is live. -->
+<script type="application/json" id="socials-config">
+[
+  {"platform": "Instagram", "url": "https://www.instagram.com/btuffllc/", "enabled": true},
+  {"platform": "TikTok", "url": "https://www.tiktok.com/@btuffllc", "enabled": false},
+  {"platform": "X", "url": "https://x.com/btuffllc", "enabled": false},
+  {"platform": "Facebook", "url": "https://www.facebook.com/people/B-Tuff-LLC/61597159070510/", "enabled": true},
+  {"platform": "YouTube", "url": "https://www.youtube.com/@btuffllc", "enabled": true},
+  {"platform": "Rumble", "url": "https://rumble.com/c/c-7992626", "enabled": true},
+  {"platform": "Alignable", "url": "https://www.alignable.com/shelburne-vt/b-tuff-llc", "enabled": true}
+]
+</script>
+<script src="/socials.js"></script>
+<script src="/menu.js"></script>
+<script src="/contact/form.js"></script>
+</body>
+</html>
