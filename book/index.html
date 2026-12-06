@@ -124,6 +124,9 @@
   @media (prefers-reduced-motion: reduce) {
     .social-list a { transition: none; }
   }
+
+    a.pm-btuff-company { display: inline-flex; align-items: center; gap: 0.28em; }
+    a.pm-btuff-company .btuff-logo { display: block; height: 0.475em; width: auto; }
 </style>
 </head>
 <body>
@@ -175,7 +178,8 @@ Cal.ns["15min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
     </noscript>
   </nav>
   <p class="offices"><span class="pm-loc">Shelburne, VT</span> &middot; Serving Northern New York and New England</p>
-  <p class="legal"><a href="/privacy/">Privacy</a></p>
+  <p class="legal pm-credit"><a href="https://plinymiller.com/" rel="noopener">Pliny Miller Design</a> · a <a class="pm-btuff-company" href="https://b-tuff.co/" rel="noopener" aria-label="B-Tuff Company"><img class="btuff-logo" src="/btuff-logo-white.svg" alt="B-Tuff" width="69" height="8"> company</a></p>
+    <p class="legal"><a href="/privacy/">Privacy</a></p>
 </footer>
 <!-- Set enabled to true to show a platform once its @btuffllc account is live. Also add that URL to Organization.sameAs above. -->
 <script type="application/json" id="socials-config">

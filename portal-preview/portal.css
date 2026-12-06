@@ -753,3 +753,6 @@ p, li, dd, label, .lede { text-wrap: pretty; }
   color: #C5CAD0;
   opacity: 1;
 }
+
+a.pm-btuff-company { display: inline-flex; align-items: center; gap: 0.28em; }
+a.pm-btuff-company .btuff-logo { display: block; height: 0.475em; width: auto; }
