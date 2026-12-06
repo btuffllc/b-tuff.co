@@ -756,3 +756,5 @@ p, li, dd, label, .lede { text-wrap: pretty; }
 
 a.pm-btuff-company { display: inline-flex; align-items: center; gap: 0.28em; }
 a.pm-btuff-company .btuff-logo { display: block; height: 0.475em; width: auto; }
+
+.site-foot .copy { font: inherit; color: inherit; letter-spacing: inherit; white-space: nowrap; }
