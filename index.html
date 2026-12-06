@@ -79,7 +79,7 @@
 <style>
   * { box-sizing: border-box; }
   html, body { height: 100%; }
-  body { margin: 0; background: #0A0D12 url("btuff-hero-dark-1920x1080.jpg") center / cover no-repeat; color: #fff; font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; display: grid; grid-template-rows: 22vh 56vh 22vh; }
+  body { margin: 0; background: #0A0D12 url("btuff-hero-dark-1920x1080.jpg") center / cover no-repeat; color: #fff; font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; min-height: 100%; min-height: 100dvh; }
   header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(20px, 4vw, 48px); }
   .mark { display: inline-flex; flex-direction: column; gap: 10px; align-items: flex-start; max-width: calc(100% - 60px); padding: 6px 24px 6px 0; cursor: default; }
   h1 { margin: 0; }
@@ -118,7 +118,7 @@
   .family { margin: 0; font-size: 0.72rem; letter-spacing: 0.08em; color: #8f8f94; display: flex; flex-wrap: wrap; gap: 0 1.3em; }
   .mark .family a { opacity: 1; color: #a8a8ad; font-size: inherit; letter-spacing: inherit; border-bottom-color: transparent; padding: 5px 0 1px; }
   .mark .family a:hover { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.6); }
-  .hero { display: flex; align-items: center; padding: 0 clamp(20px, 4vw, 48px); }
+  .hero { display: flex; align-items: center; padding: 0 clamp(20px, 4vw, 48px) clamp(48px, 11vh, 120px); }
   .hero-copy { width: min(100%, max-content); }
   .anchor { margin: 0 0 0.6rem; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 500; line-height: 1.3; text-wrap: balance; }
   .rotator { position: relative; max-width: 100%; }
@@ -144,7 +144,7 @@
     .rotator-line { transition: opacity .6s ease, visibility .6s ease; }
   }
 .pm-loc{white-space:nowrap}
-  .actions { align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 10px; max-width: 100%; }
+  .actions { align-self: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 10px; width: 100%; max-width: 100%; }
   .actions a {
     flex: 0 0 auto;
     opacity: 1;

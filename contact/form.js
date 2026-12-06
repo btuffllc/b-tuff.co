@@ -106,12 +106,71 @@
     p.set("_honey", document.getElementById("website").value);
     p.set("_elapsed_ms", String(Date.now() - loadedAt));
     p.set("_page", location.href);
-    /* Extra keys that some form handlers read; others ignore them. */
-    p.set("_subject", "b-tuff.co contact: " + topic + " (" + val("name") + ")");
-    p.set("_replyto", val("email"));
-    p.set("_template", "table");
-    p.set("_captcha", "false");
     return p;
+  }
+
+  /* Apps Script web apps redirect to script.googleusercontent.com and
+     do not send CORS headers, so a cors-mode fetch fails even when mail
+     was sent. A completed no-cors (opaque) request is treated as success.
+     If fetch is unavailable, post through a hidden iframe instead. */
+  function send(body) {
+    if (typeof fetch === "function") {
+      return fetch(endpoint, {
+        method: "POST",
+        mode: "no-cors",
+        redirect: "follow",
+        body: body
+      }).then(function () {
+        return { ok: true };
+      });
+    }
+    return postThroughIframe(body);
+  }
+
+  function postThroughIframe(body) {
+    return new Promise(function (resolve, reject) {
+      var frame = document.createElement("iframe");
+      frame.name = "btuff-contact-sink";
+      frame.setAttribute("title", "");
+      frame.style.cssText = "position:absolute;width:1px;height:1px;left:-9999px;border:0;";
+      var work = document.createElement("form");
+      work.action = endpoint;
+      work.method = "POST";
+      work.target = "btuff-contact-sink";
+      work.style.display = "none";
+      body.forEach(function (value, key) {
+        var input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = value;
+        work.appendChild(input);
+      });
+      var done = false;
+      var timer = window.setTimeout(function () {
+        if (done) return;
+        done = true;
+        cleanup();
+        resolve({ ok: true });
+      }, 8000);
+      frame.addEventListener("load", function () {
+        if (done) return;
+        done = true;
+        window.clearTimeout(timer);
+        cleanup();
+        resolve({ ok: true });
+      });
+      function cleanup() {
+        if (work.parentNode) work.parentNode.removeChild(work);
+        if (frame.parentNode) frame.parentNode.removeChild(frame);
+      }
+      document.body.appendChild(frame);
+      document.body.appendChild(work);
+      try { work.submit(); } catch (err) {
+        window.clearTimeout(timer);
+        cleanup();
+        reject(err);
+      }
+    });
   }
 
   form.addEventListener("submit", function (event) {
@@ -119,7 +178,6 @@
     errorPanel.hidden = true;
     if (!validate()) return;
 
-    /* A filled hidden field means a bot. Look successful, send nothing. */
     if (document.getElementById("website").value) { showSuccess(); return; }
 
     if (isPreview) {
@@ -133,28 +191,15 @@
     }
 
     busy(true);
-    var ctl = typeof AbortController === "function" ? new AbortController() : null;
-    var timer = window.setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
-    fetch(endpoint, {
-      method: "POST",
-      headers: { "Accept": "application/json" },
-      body: payload(),
-      signal: ctl ? ctl.signal : undefined
-    }).then(function (res) {
-      return res.json().then(function (j) { return { ok: res.ok, j: j }; });
-    }).then(function (r) {
-      var j = r.j || {};
-      var good = r.ok && (j.ok === true || j.success === true || j.success === "true");
-      if (good) showSuccess(); else showError();
+    send(payload()).then(function () {
+      showSuccess();
     }).catch(function () {
       showError();
     }).then(function () {
-      window.clearTimeout(timer);
       busy(false);
     });
   });
 
-  /* Preview only: ?preview=success shows the thank-you state directly. */
   if (isPreview && /[?&]preview=success\b/.test(location.search)) {
     fields.name.el.value = "Sample Visitor";
     fields.email.el.value = "visitor@example.com";

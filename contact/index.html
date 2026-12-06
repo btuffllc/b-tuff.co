@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://formsubmit.co; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://script.google.com https://script.googleusercontent.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -64,7 +64,7 @@
   .logo-link { display: inline-block; line-height: 0; border-radius: 2px; }
   .logo-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .logo { display: block; width: clamp(200px, 26vw, 360px); height: auto; }
-  .actions { align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 10px; max-width: 100%; }
+  .actions { align-self: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 10px; width: 100%; max-width: 100%; }
   .actions a { text-decoration: none; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
   .book-btn, .pricing-btn, .login-btn { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); }
   .book-btn:hover, .book-btn:focus-visible, .pricing-btn:hover, .pricing-btn:focus-visible, .login-btn:hover, .login-btn:focus-visible { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
