@@ -1,117 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'self'; form-action 'self'; connect-src 'none';">
-  <title>Transactions · B-Tuff client portal (draft mockup)</title>
-  <link rel="icon" href="../favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="stylesheet" href="../portal.css">
-  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="refresh" content="0; url=/portals/client/transactions/">
+<link rel="canonical" href="https://b-tuff.co/portals/client/transactions/">
+<title>Moving to the client portal | B-Tuff</title>
+<script>location.replace("/portals/client/transactions/" + location.search + location.hash);</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b1d24;color:#e8eaee;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}a{color:#8ec5ec}</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="draft-banner">DRAFT MOCKUP · Sample data · Example client</div>
-  <header class="topbar">
-    <a class="brand" href="../">
-      <img class="brand-mark" src="../btuff-monogram.svg" width="32" height="32" alt="">
-      <img class="brand-word" src="../btuff-logo-white.png" alt="B-Tuff">
-    </a>
-    <div class="topbar-meta">
-      <span class="client-chip">Example client <span class="proposal">Sample data</span></span>
-      <a class="btn btn-ghost" href="../login/">Sign out</a>
-    </div>
-  </header>
-  <div class="app">
-  <nav class="rail" aria-label="Portal">
-      <a href="../">Overview</a>
-      <a href="../files/">Files</a>
-      <a class="is-current" aria-current="page" href="../transactions/">Transactions</a>
-      <a href="../support/">Support</a>
-      <a href="../account/">Account</a>
-  </nav>
-    <main id="main" data-transactions>
-      <h1 class="page-head">Transactions</h1>
-      <p class="lede">A place to review invoices once a project is underway. No payment system is connected yet.</p>
-
-      <div id="txn-empty" class="empty-state">
-        <h2>No invoices yet</h2>
-        <p>Invoices appear here after your first project.</p>
-        <p class="btn-row"><a class="btn btn-secondary" id="show-sample" href="?preview=1">Preview with sample data</a></p>
-      </div>
-
-      <div id="txn-preview" hidden>
-        <p class="lede">Preview with sample data. Amounts and dates below are invented for this mock only.</p>
-        <div class="summary-row">
-          <div><span>Total paid</span><strong>$5,100</strong></div>
-          <div><span>Outstanding</span><strong>$1,200</strong></div>
-        </div>
-        <div class="filters">
-          <div class="field">
-            <label for="filter-year">Year</label>
-            <select id="filter-year">
-              <option value="all">All years</option>
-              <option value="2026">2026</option>
-              <option value="2025">2025</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="filter-status">Status</label>
-            <select id="filter-status">
-              <option value="all">All statuses</option>
-              <option value="paid">Paid</option>
-              <option value="due">Due</option>
-            </select>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table class="data">
-            <thead>
-              <tr><th>Date</th><th>Description</th><th class="num">Amount</th><th>Status</th><th>Receipt</th></tr>
-            </thead>
-            <tbody>
-              <tr data-year="2026" data-status="paid"><td>Nov 21, 2026</td><td>Homepage revisions, November</td><td class="num">$2,400</td><td><span class="status status-paid"><i aria-hidden="true"></i> Paid</span></td><td><a href="#" class="receipt-noop" data-receipt>Receipt</a></td></tr>
-              <tr data-year="2026" data-status="paid"><td>Oct 18, 2026</td><td>Discovery and design start</td><td class="num">$1,800</td><td><span class="status status-paid"><i aria-hidden="true"></i> Paid</span></td><td><a href="#" class="receipt-noop" data-receipt>Receipt</a></td></tr>
-              <tr data-year="2026" data-status="due"><td>Sep 12, 2026</td><td>Retainer, September</td><td class="num">$1,200</td><td><span class="status status-due"><i aria-hidden="true"></i> Due</span></td><td><a href="#" class="receipt-noop" data-receipt>Receipt</a></td></tr>
-              <tr data-year="2025" data-status="paid"><td>Dec 15, 2025</td><td>Project kickoff</td><td class="num">$900</td><td><span class="status status-paid"><i aria-hidden="true"></i> Paid</span></td><td><a href="#" class="receipt-noop" data-receipt>Receipt</a></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="txn-cards">
-              <article class="txn-card-item" data-year="2026" data-status="paid">
-                <p><strong>Homepage revisions, November</strong></p>
-                <p>Nov 21, 2026 · $2,400</p>
-                <p><span class="status status-paid"><i aria-hidden="true"></i> Paid</span> · <a href="#" class="receipt-noop" data-receipt>Receipt</a></p>
-              </article>
-              <article class="txn-card-item" data-year="2026" data-status="paid">
-                <p><strong>Discovery and design start</strong></p>
-                <p>Oct 18, 2026 · $1,800</p>
-                <p><span class="status status-paid"><i aria-hidden="true"></i> Paid</span> · <a href="#" class="receipt-noop" data-receipt>Receipt</a></p>
-              </article>
-              <article class="txn-card-item" data-year="2026" data-status="due">
-                <p><strong>Retainer, September</strong></p>
-                <p>Sep 12, 2026 · $1,200</p>
-                <p><span class="status status-due"><i aria-hidden="true"></i> Due</span> · <a href="#" class="receipt-noop" data-receipt>Receipt</a></p>
-              </article>
-              <article class="txn-card-item" data-year="2025" data-status="paid">
-                <p><strong>Project kickoff</strong></p>
-                <p>Dec 15, 2025 · $900</p>
-                <p><span class="status status-paid"><i aria-hidden="true"></i> Paid</span> · <a href="#" class="receipt-noop" data-receipt>Receipt</a></p>
-              </article>
-        </div>
-        <p id="filter-empty" hidden>No invoices match those filters.</p>
-        <p class="btn-row"><a id="hide-sample" href="?">Hide sample data</a></p>
-        <p class="helper" style="margin-top:12px;color:var(--muted);font-size:14px">Receipt links are inactive in this mock. They do not download a file.</p>
-      </div>
-    </main>
-  </div>
-  <footer class="site-foot">
-    <a href="https://plinymiller.com/" rel="noopener">Pliny Miller Design</a> · a <a class="pm-btuff-company" href="https://b-tuff.co/" rel="noopener" aria-label="B-Tuff Company"><img class="btuff-logo" src="/btuff-logo-white.svg" alt="B-Tuff" width="69" height="8"> company</a> &middot; <span class="copy">&copy; 2026 B-Tuff LLC</span>
-    · Preview with sample data, not a live service
-  </footer>
-  <script src="../portal.js"></script>
+<p>This page has moved. <a href="/portals/client/transactions/">Continue to the B-Tuff client portal</a>.</p>
 </body>
 </html>
