@@ -66,7 +66,7 @@
   .actions a { text-decoration: none; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
   .book-btn, .pricing-btn, .login-btn { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.75); }
   .book-btn:hover, .book-btn:focus-visible, .pricing-btn:hover, .pricing-btn:focus-visible, .login-btn:hover, .login-btn:focus-visible { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
-  .actions .login-btn { flex: 0 0 auto; font: inherit; cursor: pointer; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
+  .actions .login-btn { flex: 0 0 auto; font: inherit; cursor: pointer; text-decoration: none; display: inline-block; border-radius: 2px; padding: 8px 14px; letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.4; }
   .actions .login-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   main { flex: 1 0 auto; width: min(880px, 100%); padding: 12px clamp(20px, 4vw, 48px) 48px; }
@@ -165,7 +165,7 @@ Cal.ns["15min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
 <footer>
   <p class="actions">
     <a class="book-btn" href="/book/" aria-current="page">Book a call</a>
-    <button type="button" class="login-btn">Client login</button>
+    <a class="login-btn" href="/portal-preview/login/">Client login</a>
     <a class="pricing-btn" href="/contact/">Contact us</a>
   </p>
   <nav id="socials" class="social" hidden aria-label="B-Tuff on social media">
